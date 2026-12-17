@@ -1,0 +1,16 @@
+D:\Projects\CSharpLearning\Lesson02.OOP\bin\Debug\net11.0\Lesson02.OOP.exe
+D:\Projects\CSharpLearning\Lesson02.OOP\bin\Debug\net11.0\Lesson02.OOP.deps.json
+D:\Projects\CSharpLearning\Lesson02.OOP\bin\Debug\net11.0\Lesson02.OOP.runtimeconfig.json
+D:\Projects\CSharpLearning\Lesson02.OOP\bin\Debug\net11.0\Lesson02.OOP.runtimeconfig.dev.json
+D:\Projects\CSharpLearning\Lesson02.OOP\bin\Debug\net11.0\Lesson02.OOP.dll
+D:\Projects\CSharpLearning\Lesson02.OOP\bin\Debug\net11.0\Lesson02.OOP.pdb
+D:\Projects\CSharpLearning\Lesson02.OOP\obj\Debug\net11.0\Lesson02.OOP.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\CSharpLearning\Lesson02.OOP\obj\Debug\net11.0\Lesson02.OOP.AssemblyInfoInputs.cache
+D:\Projects\CSharpLearning\Lesson02.OOP\obj\Debug\net11.0\Lesson02.OOP.AssemblyInfo.cs
+D:\Projects\CSharpLearning\Lesson02.OOP\obj\Debug\net11.0\Lesson02.OOP.csproj.CoreCompileInputs.cache
+D:\Projects\CSharpLearning\Lesson02.OOP\obj\Debug\net11.0\Lesson02.OOP.dll
+D:\Projects\CSharpLearning\Lesson02.OOP\obj\Debug\net11.0\refint\Lesson02.OOP.dll
+D:\Projects\CSharpLearning\Lesson02.OOP\obj\Debug\net11.0\Lesson02.OOP.pdb
+D:\Projects\CSharpLearning\Lesson02.OOP\obj\Debug\net11.0\Lesson02.OOP.genruntimeconfig.cache
+D:\Projects\CSharpLearning\Lesson02.OOP\obj\Debug\net11.0\ref\Lesson02.OOP.dll
+D:\Projects\CSharpLearning\Lesson02.OOP\obj\Debug\net11.0\Lesson02.00450049.Up2Date
