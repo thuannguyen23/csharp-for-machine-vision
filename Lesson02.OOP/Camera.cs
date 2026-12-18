@@ -1,16 +1,25 @@
 ﻿namespace Lesson02.OOP;
 
-public class Camera
+public abstract class Camera : ICamera
 {
     public string Name { get; }
 
-    public Camera(string name)
+    public bool IsConnected { get; private set; }
+
+    protected Camera(string name)
     {
         Name = name;
     }
 
-    public virtual void Capture()
+    public void Connect()
     {
-        Console.WriteLine("Base camera capture");
+        IsConnected = true;
     }
+
+    public void Disconnect()
+    {
+        IsConnected = false;
+    }
+
+    public abstract void Capture();
 }
