@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Projects\\CSharpLearning\\Lesson02.OOP\\Lesson02.OOP.csproj": {}
+    "/home/thuannguyen2/Project/csharp-for-machine-vision/Lesson02.OOP/Lesson02.OOP.csproj": {}
   },
   "projects": {
-    "D:\\Projects\\CSharpLearning\\Lesson02.OOP\\Lesson02.OOP.csproj": {
+    "/home/thuannguyen2/Project/csharp-for-machine-vision/Lesson02.OOP/Lesson02.OOP.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Projects\\CSharpLearning\\Lesson02.OOP\\Lesson02.OOP.csproj",
+        "projectUniqueName": "/home/thuannguyen2/Project/csharp-for-machine-vision/Lesson02.OOP/Lesson02.OOP.csproj",
         "projectName": "Lesson02.OOP",
-        "projectPath": "D:\\Projects\\CSharpLearning\\Lesson02.OOP\\Lesson02.OOP.csproj",
-        "packagesPath": "C:\\Users\\admin\\.nuget\\packages\\",
-        "outputPath": "D:\\Projects\\CSharpLearning\\Lesson02.OOP\\obj\\",
+        "projectPath": "/home/thuannguyen2/Project/csharp-for-machine-vision/Lesson02.OOP/Lesson02.OOP.csproj",
+        "packagesPath": "/home/thuannguyen2/.nuget/packages/",
+        "outputPath": "/home/thuannguyen2/Project/csharp-for-machine-vision/Lesson02.OOP/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\admin\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/home/thuannguyen2/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net11.0"
@@ -61,7 +61,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Users\\admin\\.dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/home/thuannguyen2/.dotnet/sdk/11.0.101/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.Extensions.Caching.Abstractions": "(,11.0.32767]",
