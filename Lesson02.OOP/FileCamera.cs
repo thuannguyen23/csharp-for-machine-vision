@@ -1,17 +1,38 @@
-namespace Lesson02.OOP;
+using Lesson02.OOP;
 
-public class FileCamera : Camera
+public class FileCamera : ICamera
 {
+    public string Name { get; }
+
+    public bool IsConnected { get; private set; }
+    
     public string FilePath { get; }
 
     public FileCamera(string name, string filePath)
-        : base(name)
     {
+        Name = name;
         FilePath = filePath;
     }
 
-    public override void Capture()
+    public void Connect()
     {
-        Console.WriteLine($"{Name}: Loading {FilePath}");
+        Console.WriteLine($"Connecting to camera {Name}...");
+        IsConnected = true;
+    }
+
+    public void Disconnect()
+    {
+        Console.WriteLine($"Disconnecting from camera {Name}...");
+        IsConnected = false;
+    }
+
+    public void Capture()
+    {
+        if (!IsConnected)
+        {
+            throw new InvalidOperationException("Camera is not connected.");
+        }
+
+        Console.WriteLine(FilePath);
     }
 }

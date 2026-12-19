@@ -1,9 +1,10 @@
 ﻿using Lesson02.OOP;
 
-ICamera camera = new SimulatedCamera("SIM-01");
+ICamera camera = new FileCamera(
+    "FILE-01",
+    "images/product.png"        
+);
 
-camera.Connect();
+InspectionService service = new(camera);
 
-camera.Capture();
-
-camera.Disconnect();
+service.Inspect();
