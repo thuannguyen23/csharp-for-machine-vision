@@ -1,15 +1,43 @@
 ﻿using Lesson02.OOP;
 
-MachineViewModel vm = new();
+AsyncInspectionService service = new();
 
-vm.PropertyChanged += (sender, e) =>
+service.ProductInspected += (count, isPassed) =>
 {
-    Console.WriteLine($"PropertyChanged: {e.PropertyName}");
+    Console.WriteLine(
+        $"Inspected #{count}: {(isPassed ? "OK" : "NG")}"
+    );
 };
 
-vm.TotalCount = 100;
-vm.OkCount = 95;
+using CancellationTokenSource cts = new();
 
-Console.WriteLine($"TotalCount: {vm.TotalCount}");
-Console.WriteLine($"OkCount: {vm.OkCount}");
-Console.WriteLine($"NgCount: {vm.NgCount}");
+Console.WriteLine("Inspection started");
+
+Task inspectionTask = service.RunAsync(cts.Token);
+
+Console.WriteLine("Press ENTER to stop");
+
+// CancelAfter(3000)
+cts.CancelAfter(3000);
+
+// Console.ReadLine();
+
+// cts.Cancel();
+
+try
+{
+    await inspectionTask;
+}
+catch (OperationCanceledException) when (cts.IsCancellationRequested)
+{
+    Console.WriteLine("Inspection cancelled");
+}
+finally
+{
+    Console.WriteLine($"TotalCount: {service.TotalCount}");
+    Console.WriteLine($"OkCount: {service.OkCount}");
+    Console.WriteLine($"NgCount: {service.NgCount}");
+    Console.WriteLine("Inspection stopped");
+}
+
+Console.WriteLine("Inspection stopped");
