@@ -1,13 +1,27 @@
 ﻿using Lesson02.OOP;
 
-MachineController machine = new("Machine 01");
+List<InspectionResult> results = new()
+{
+    new("P001", new(100, 200), 4.00, true),
+    new("P002", new(150, 200), 4.50, false),
+    new("P003", new(200, 200), 3.95, true),
+    new("P004", new(250, 200), 3.50, false),
+    new("P005", new(300, 200), 4.05, true)
+};
 
-Console.WriteLine(machine.IsRunning);
+InspectionStatisticsService service = new();
 
-machine.Start();
+Console.WriteLine(
+    $"OK: {service.CountPassed(results)}"
+);
 
-Console.WriteLine(machine.IsRunning);
+Console.WriteLine(
+    $"NG: {service.CountFailed(results)}"
+);
 
-machine.Stop();
+var failed = service.GetFailedResults(results);
 
-Console.WriteLine(machine.IsRunning);
+foreach (var result in failed)
+{
+    Console.WriteLine(result.ProductId);
+}
