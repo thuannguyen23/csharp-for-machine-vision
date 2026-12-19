@@ -1,10 +1,13 @@
 ﻿using Lesson02.OOP;
 
-ICamera camera = new FileCamera(
-    "FILE-01",
-    "images/product.png"        
-);
+MachineController machine = new("Machine 01");
 
-InspectionService service = new(camera);
+Console.WriteLine(machine.IsRunning);
 
-service.Inspect();
+machine.Start();
+
+Console.WriteLine(machine.IsRunning);
+
+machine.Stop();
+
+Console.WriteLine(machine.IsRunning);
