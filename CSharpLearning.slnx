@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Lesson01/Lesson01.csproj" />
+  <Project Path="Lesson02.DI.OrderApp/Lesson02.DI.OrderApp.csproj" />
   <Project Path="Lesson02.DI.Playground/Lesson02.DI.Playground.csproj" />
   <Project Path="Lesson02.DI/Lesson02.DI.csproj" />
   <Project Path="Lesson02.OOP/Lesson02.OOP.csproj" />
