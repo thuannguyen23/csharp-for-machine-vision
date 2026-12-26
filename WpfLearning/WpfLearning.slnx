@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Lesson01.Counter/Lesson01.Counter.csproj" />
   <Project Path="Lesson01.InspectionCounter/Lesson01.InspectionCounter.csproj" />
+  <Project Path="Lesson02.Layout/Lesson02.Layout.csproj" />
 </Solution>
