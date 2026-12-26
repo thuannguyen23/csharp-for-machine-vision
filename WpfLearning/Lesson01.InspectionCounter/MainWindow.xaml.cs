@@ -1,39 +1,49 @@
-﻿using System.Windows;
+﻿using System.Globalization;
+using System.Windows;
 
 namespace Lesson01.InspectionCounter;
 
 public partial class MainWindow : Window
 {
-    private int _count = 0;
+    private int _passCount = 0;
+    private int _failCount = 0;
 
     public MainWindow()
     {
         InitializeComponent();
-    }
-
-    private void Increase_Click(
-        object sender, RoutedEventArgs e)
-    {
-        _count++;
         UpdateDisplay();
     }
 
-    private void Decrease_Click(
-        object sender, RoutedEventArgs e)
+    private void Pass_Click(object sender, RoutedEventArgs e)
     {
-        _count--;
+        _passCount++;
         UpdateDisplay();
     }
 
-    private void Reset_Click(
-        object sender, RoutedEventArgs e)
+    private void Fail_Click(object sender, RoutedEventArgs e)
     {
-        _count = 0;
+        _failCount++;
+        UpdateDisplay();
+    }
+
+    private void Reset_Click(object sender, RoutedEventArgs e)
+    {
+        _passCount = 0;
+        _failCount = 0;
         UpdateDisplay();
     }
 
     private void UpdateDisplay()
     {
-        CountText.Text = _count.ToString();
+        int total = _passCount + _failCount;
+        double passRate = total == 0
+            ? 0.0
+            : _passCount * 100.0 / total;
+
+        TotalCountText.Text = total.ToString();
+        PassCountText.Text = _passCount.ToString();
+        FailCountText.Text = _failCount.ToString();
+        PassRateText.Text = passRate.ToString("0.0", CultureInfo.InvariantCulture) + "%";
+        PassRateBar.Value = passRate;
     }
 }
