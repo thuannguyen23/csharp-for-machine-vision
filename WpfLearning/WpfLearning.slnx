@@ -3,4 +3,5 @@
   <Project Path="Lesson01.InspectionCounter/Lesson01.InspectionCounter.csproj" />
   <Project Path="Lesson02.Layout/Lesson02.Layout.csproj" />
   <Project Path="Lesson03.Binding/Lesson03.Binding.csproj" />
+  <Project Path="Lesson04.PropertyChanged/Lesson04.PropertyChanged.csproj" />
 </Solution>
