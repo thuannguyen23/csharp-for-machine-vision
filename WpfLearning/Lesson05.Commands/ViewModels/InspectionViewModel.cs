@@ -13,6 +13,8 @@ public class InspectionViewModel : ViewModelBase
     private int _errorCount;
 
     private string _lastResult = "—";
+    
+    private bool _isRecipeLoaded;
 
     // COMMANDS
 
@@ -20,6 +22,9 @@ public class InspectionViewModel : ViewModelBase
     public RelayCommand StopCommand { get; }
     public RelayCommand RecordResultCommand { get; }
     public RelayCommand ResetCommand { get; }
+    public RelayCommand LoadRecipeCommand { get; }
+    public RelayCommand CaptureImageCommand { get; }
+    public RelayCommand ExportResultsCommand { get; }
 
     public InspectionViewModel()
     {
@@ -38,6 +43,15 @@ public class InspectionViewModel : ViewModelBase
         ResetCommand = new RelayCommand(
             _ => Reset(),
             _ => !IsRunning && TotalCount > 0);
+        
+        LoadRecipeCommand = new RelayCommand(
+            _ => LoadRecipe(),
+            _ => CanLoadRecipe());
+
+        CaptureImageCommand = new RelayCommand(_ => CaptureImage());
+        
+        ExportResultsCommand = new RelayCommand(_ => ExportResults(), 
+            _ => CanExportResults());
     }
 
     // DEVICE STATE
@@ -80,6 +94,20 @@ public class InspectionViewModel : ViewModelBase
             }
         }
     }
+    
+    public bool IsRecipeLoaded
+    {
+        get => _isRecipeLoaded;
+
+        private set
+        {
+            if (SetProperty(ref _isRecipeLoaded, value))
+            {
+                OnPropertyChanged(nameof(StatusText));
+                StartCommand.NotifyCanExecuteChanged();
+            }
+        }
+    }
 
     private bool DevicesReady =>
         IsCameraConnected && IsPlcReady;
@@ -87,9 +115,11 @@ public class InspectionViewModel : ViewModelBase
     public string StatusText =>
         IsRunning
             ? "Running"
-            : DevicesReady
-                ? "Ready"
-                : "Not Ready";
+            : !DevicesReady
+                ? "Not Ready"
+                : !IsRecipeLoaded
+                    ? "No Recipe"
+                    : "Ready";
 
     // INSPECTION STATISTICS
 
@@ -139,7 +169,7 @@ public class InspectionViewModel : ViewModelBase
 
     private bool CanStart()
     {
-        return DevicesReady && !IsRunning;
+        return DevicesReady && !IsRunning && IsRecipeLoaded;
     }
 
     private bool CanRecordResult(object? parameter)
@@ -148,6 +178,16 @@ public class InspectionViewModel : ViewModelBase
             && DevicesReady
             && parameter is string result
             && (result is "OK" or "NG" or "ERROR");
+    }
+
+    private bool CanLoadRecipe()
+    {
+        return !IsRunning;
+    }
+    
+    private bool CanExportResults()
+    {
+        return TotalCount > 0;
     }
 
     // COMMAND ACTIONS
@@ -191,6 +231,21 @@ public class InspectionViewModel : ViewModelBase
 
         LastResult = "—";
     }
+    
+    private void LoadRecipe()
+    {
+        IsRecipeLoaded = true;
+    }
+    
+    private void CaptureImage()
+    {
+        Console.WriteLine("Camera capture success!");
+    }
+    
+    private void ExportResults()
+    {
+        Console.WriteLine("Export results success!");
+    }
 
     // STATE NOTIFICATIONS
 
@@ -213,6 +268,8 @@ public class InspectionViewModel : ViewModelBase
         StopCommand.NotifyCanExecuteChanged();
         RecordResultCommand.NotifyCanExecuteChanged();
         ResetCommand.NotifyCanExecuteChanged();
+        
+        LoadRecipeCommand.NotifyCanExecuteChanged();   // thêm
     }
 
     private void OnCountsChanged()
@@ -220,5 +277,7 @@ public class InspectionViewModel : ViewModelBase
         OnPropertyChanged(nameof(TotalCount));
 
         ResetCommand.NotifyCanExecuteChanged();
+        
+        ExportResultsCommand.NotifyCanExecuteChanged();   // thêm
     }
 }

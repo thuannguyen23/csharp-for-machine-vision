@@ -3,9 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Lesson 3.5 - Vision Control Station"
         Width="760"
-        Height="490"
+        Height="600"
         MinWidth="640"
-        MinHeight="460"
+        MinHeight="560"
         Background="#F1F5F9"
         WindowStartupLocation="CenterScreen">
 
@@ -175,6 +175,28 @@
                 Command="{Binding ResetCommand}"
                 Padding="10"/>
 
+        </UniformGrid>
+        
+        <!-- RECIPE -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="Recipe: " FontWeight="SemiBold"/>
+            <TextBlock Text="{Binding IsRecipeLoaded}" FontWeight="Bold"/>
+            <Button Content="LOAD RECIPE"
+                    Command="{Binding LoadRecipeCommand}"
+                    Padding="12,4"
+                    Margin="12,0,0,0"/>
+        </StackPanel>
+
+        <!-- EXTRA ACTIONS -->
+        <UniformGrid Columns="2" Margin="0,0,0,16">
+            <Button Content="CAPTURE IMAGE"
+                    Command="{Binding CaptureImageCommand}"
+                    Padding="10"
+                    Margin="0,0,8,0"/>
+
+            <Button Content="EXPORT RESULTS"
+                    Command="{Binding ExportResultsCommand}"
+                    Padding="10"/>
         </UniformGrid>
 
         <!-- LAST RESULT -->
