@@ -5,4 +5,5 @@
   <Project Path="Lesson03.Binding/Lesson03.Binding.csproj" />
   <Project Path="Lesson04.PropertyChanged/Lesson04.PropertyChanged.csproj" />
   <Project Path="Lesson05.Commands/Lesson05.Commands.csproj" />
+  <Project Path="Lesson06.Collections/Lesson06.Collections.csproj" />
 </Solution>
